@@ -1,0 +1,44 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "🐍 Run FarmEstate Server (Python)",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/server.py",
+            "console": "integratedTerminal",
+            "jinja": true
+        },
+        {
+            "name": "🐍 Debug Current Python File",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${file}",
+            "console": "integratedTerminal"
+        },
+        {
+            "name": "🌐 Launch Chrome (localhost:5500)",
+            "type": "chrome",
+            "request": "launch",
+            "url": "http://localhost:5500",
+            "webRoot": "${workspaceFolder}"
+        },
+        {
+            "name": "🌐 Launch Edge (localhost:5500)",
+            "type": "msedge",
+            "request": "launch",
+            "url": "http://localhost:5500",
+            "webRoot": "${workspaceFolder}"
+        }
+    ],
+    "compounds": [
+        {
+            "name": "🚀 Full Stack (Server + Chrome)",
+            "configurations": [
+                "🐍 Run FarmEstate Server (Python)",
+                "🌐 Launch Chrome (localhost:5500)"
+            ],
+            "stopAll": true
+        }
+    ]
+}

@@ -1,0 +1,29 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Start Python MongoDB Server",
+            "type": "shell",
+            "command": "py server.py",
+            "isBackground": true,
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "new"
+            }
+        },
+        {
+            "label": "Open App in Browser",
+            "type": "shell",
+            "command": "Start-Process 'http://localhost:5500/'",
+            "problemMatcher": []
+        },
+        {
+            "label": "Start PowerShell Server (Static)",
+            "type": "shell",
+            "command": "powershell -ExecutionPolicy Bypass -File .\\server.ps1",
+            "isBackground": true,
+            "problemMatcher": []
+        }
+    ]
+}

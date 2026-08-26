@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FarmEstate Ledger - Farm Management & Accounting</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="brand">
+          <div class="brand-icon">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.5z"/>
+              <path d="M9 21V12h6v9"/>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-title">FarmEstate</span>
+            <span class="brand-sub">LEDGER</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-nav-container">
+        <div class="nav-section-label">NAVIGATION</div>
+        <nav class="nav-menu">
+          <button class="nav-item active" data-module="overview">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+                <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+                <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+                <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+              </svg>
+            </span>
+            <span class="nav-label">Overview</span>
+          </button>
+
+          <button class="nav-item" data-module="poultry">
+            <span class="nav-icon">
+              <!-- Feather/Poultry -->
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/>
+                <line x1="16" y1="8" x2="2" y2="22"/>
+                <line x1="17.5" y1="15" x2="9" y2="15"/>
+              </svg>
+            </span>
+            <span class="nav-label">Poultry</span>
+          </button>
+
+          <button class="nav-item" data-module="fishery">
+            <span class="nav-icon">
+              <!-- Fish -->
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M6.5 12c.94-3.46 4.94-6 8.5-6 3.56 0 6 2.54 6 6s-2.44 6-6 6c-3.56 0-7.56-2.54-8.5-6Z"/>
+                <path d="M18 12v.5"/>
+                <path d="M16 17.93a10.8 10.8 0 0 1-5.5 0"/>
+                <path d="M7 10.67C7 8 5.58 5.59 3 4v16c2.58-1.59 4-4 4-6.67"/>
+                <circle cx="16" cy="10" r="1" fill="currentColor"/>
+              </svg>
+            </span>
+            <span class="nav-label">Fishery</span>
+          </button>
+
+          <button class="nav-item" data-module="goatery">
+            <span class="nav-icon">
+              <!-- Goatery / Animal -->
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 14a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v4H4v-4z"/>
+                <path d="M8 10V6a2 2 0 0 1 4 0v4"/>
+                <path d="M16 10V6a2 2 0 0 0-4 0v4"/>
+                <circle cx="9" cy="14" r="1" fill="currentColor"/>
+                <circle cx="15" cy="14" r="1" fill="currentColor"/>
+                <path d="M10 17c1 .5 3 .5 4 0"/>
+              </svg>
+            </span>
+            <span class="nav-label">Goatery</span>
+          </button>
+
+          <button class="nav-item" data-module="dairy">
+            <span class="nav-icon">
+              <!-- Dairy / Milk bottle -->
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9 2h6v3H9z"/>
+                <path d="M7 8h10l1 3v9a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-9l1-3z"/>
+                <path d="M7 8l2-3h6l2 3"/>
+                <line x1="7" y1="14" x2="17" y2="14"/>
+              </svg>
+            </span>
+            <span class="nav-label">Dairy</span>
+          </button>
+
+          <button class="nav-item" data-module="agriculture">
+            <span class="nav-icon">
+              <!-- Agriculture / Sprout -->
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M7 20h10"/>
+                <path d="M12 20v-8"/>
+                <path d="M12 12c-3 0-6-3-6-6 4 0 6 3 6 6z"/>
+                <path d="M12 9c3 0 6-3 6-6-4 0-6 3-6 6z"/>
+              </svg>
+            </span>
+            <span class="nav-label">Agriculture</span>
+          </button>
+
+          <button class="nav-item" data-module="miscellaneous">
+            <span class="nav-icon">
+              <!-- Miscellaneous / Package -->
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/>
+                <path d="m3.3 7 8.7 5 8.7-5"/>
+                <path d="M12 22V12"/>
+              </svg>
+            </span>
+            <span class="nav-label">Miscellaneous</span>
+          </button>
+
+          <button class="nav-item" data-module="repairs">
+            <span class="nav-icon">
+              <!-- Repairing / Wrench -->
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+              </svg>
+            </span>
+            <span class="nav-label">Repairing Work</span>
+          </button>
+
+          <button class="nav-item" data-module="liability">
+            <span class="nav-icon">
+              <!-- Liability / Balance -->
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="5" width="20" height="14" rx="2"/>
+                <path d="M2 10h20"/>
+                <path d="M6 15h2"/>
+                <path d="M14 15h4"/>
+              </svg>
+            </span>
+            <span class="nav-label">Liability</span>
+          </button>
+
+          <button class="nav-item" data-module="profit-loss">
+            <span class="nav-icon">
+              <!-- Profit & Loss / Analytics -->
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12 6 12 12 16 14"/>
+              </svg>
+            </span>
+            <span class="nav-label">Profit & Loss</span>
+          </button>
+        </nav>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main-content">
+      <!-- Top Bar Header -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="sidebar-toggle-btn" id="sidebarToggle" title="Toggle Sidebar">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="18" height="18" rx="2"/>
+              <line x1="9" y1="3" x2="9" y2="21"/>
+            </svg>
+          </button>
+          <span class="topbar-title">FarmEstate Ledger</span>
+        </div>
+
+        <div class="topbar-right">
+          <!-- Database Status Pill -->
+          <div class="db-status-pill" id="dbStatusPill" title="Database Connection Status">
+            <span class="db-status-dot" id="dbStatusDot"></span>
+            <span class="db-status-text" id="dbStatusText">Checking DB...</span>
+          </div>
+
+          <!-- Month filter selector globally accessible -->
+          <div class="date-filter-wrapper">
+            <div class="date-filter-pill">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                <line x1="16" y1="2" x2="16" y2="6"/>
+                <line x1="8" y1="2" x2="8" y2="6"/>
+                <line x1="3" y1="10" x2="21" y2="10"/>
+              </svg>
+              <select id="globalMonthFilter" class="date-filter-select">
+                <option value="2026-08" selected>August 2026</option>
+                <option value="2026-07">July 2026</option>
+                <option value="2026-06">June 2026</option>
+                <option value="2026-05">May 2026</option>
+                <option value="2026-04">April 2026</option>
+                <option value="2026-03">March 2026</option>
+                <option value="2026-02">February 2026</option>
+                <option value="2026-01">January 2026</option>
+                <option value="all">All Time</option>
+              </select>
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" class="arrow-icon">
+                <polyline points="6 9 12 15 18 9"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- View: Overview / Farm Statistics -->
+      <section class="view-panel active" id="view-overview">
+        <div class="view-header">
+          <div class="view-header-titles">
+            <h1 class="view-title">Farm Statistics</h1>
+            <p class="view-subtitle">Consolidated view of your FarmEstate health.</p>
+          </div>
+          <div class="view-header-actions">
+            <button class="btn-action btn-outline" id="btnOverviewImport">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="17 8 12 3 7 8"/>
+                <line x1="12" y1="3" x2="12" y2="15"/>
+              </svg>
+              <span>Import</span>
+            </button>
+            <button class="btn-action btn-outline" id="btnOverviewExport">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              <span>Export</span>
+            </button>
+            <button class="btn-action btn-primary" id="btnFullStatement">
+              <span>Full Statement</span>
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="7" y1="17" x2="17" y2="7"/>
+                <polyline points="7 7 17 7 17 17"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Metric Stat Cards -->
+        <div class="metrics-grid">
+          <div class="metric-card metric-net-profit">
+            <div class="metric-label">NET PROFIT</div>
+            <div class="metric-value" id="overviewNetProfit">Rs 0.00</div>
+          </div>
+
+          <div class="metric-card metric-income">
+            <div class="metric-label">TOTAL INCOME</div>
+            <div class="metric-value text-green" id="overviewTotalIncome">Rs 0.00</div>
+          </div>
+
+          <div class="metric-card metric-expense">
+            <div class="metric-label">TOTAL EXPENSES</div>
+            <div class="metric-value text-red" id="overviewTotalExpense">Rs 0.00</div>
+          </div>
+
+          <div class="metric-card metric-due" id="dueCardTrigger">
+            <div class="metric-label">DUE ACTIVE</div>
+            <div class="metric-value text-dark" id="overviewDueActive">0</div>
+          </div>
+        </div>
+
+        <!-- Overview Two Column Layout: Activity Log & Quick Access -->
+        <div class="overview-content-grid">
+          <!-- Left: Activity Log -->
+          <div class="panel-card activity-log-card">
+            <div class="panel-card-header">
+              <h2 class="panel-card-title" id="overviewActivityLogTitle">Activity Log - August 2026</h2>
+              <div class="panel-card-actions">
+                <input type="text" id="overviewSearchInput" class="search-input" placeholder="Search logs...">
+              </div>
+            </div>
+            <div class="panel-card-body" id="overviewActivityLogContent">
+              <div class="empty-state">
+                <p>No logs found.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Quick Access Grid -->
+          <div class="panel-card quick-access-card">
+            <div class="panel-card-header">
+              <h2 class="panel-card-title">Quick Access</h2>
+            </div>
+            <div class="panel-card-body">
+              <div class="quick-access-grid">
+                <button class="quick-access-btn" data-target="poultry">
+                  <div class="qa-icon-circle qa-amber">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#d97706" stroke-width="2">
+                      <path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/>
+                      <line x1="16" y1="8" x2="2" y2="22"/>
+                      <line x1="17.5" y1="15" x2="9" y2="15"/>
+                    </svg>
+                  </div>
+                  <span class="qa-title">Poultry</span>
+                </button>
+
+                <button class="quick-access-btn" data-target="fishery">
+                  <div class="qa-icon-circle qa-blue">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#2563eb" stroke-width="2">
+                      <path d="M6.5 12c.94-3.46 4.94-6 8.5-6 3.56 0 6 2.54 6 6s-2.44 6-6 6c-3.56 0-7.56-2.54-8.5-6Z"/>
+                      <circle cx="16" cy="10" r="1" fill="#2563eb"/>
+                    </svg>
+                  </div>
+                  <span class="qa-title">Fishery</span>
+                </button>
+
+                <button class="quick-access-btn" data-target="goatery">
+                  <div class="qa-icon-circle qa-amber">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#d97706" stroke-width="2">
+                      <path d="M4 14a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v4H4v-4z"/>
+                      <path d="M8 10V6a2 2 0 0 1 4 0v4"/>
+                      <path d="M16 10V6a2 2 0 0 0-4 0v4"/>
+                    </svg>
+                  </div>
+                  <span class="qa-title">Goatery</span>
+                </button>
+
+                <button class="quick-access-btn" data-target="dairy">
+                  <div class="qa-icon-circle qa-indigo">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#4f46e5" stroke-width="2">
+                      <path d="M9 2h6v3H9z"/>
+                      <path d="M7 8h10l1 3v9a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-9l1-3z"/>
+                    </svg>
+                  </div>
+                  <span class="qa-title">Dairy</span>
+                </button>
+
+                <button class="quick-access-btn" data-target="agriculture">
+                  <div class="qa-icon-circle qa-emerald">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#059669" stroke-width="2">
+                      <path d="M7 20h10"/>
+                      <path d="M12 20v-8"/>
+                      <path d="M12 12c-3 0-6-3-6-6 4 0 6 3 6 6z"/>
+                      <path d="M12 9c3 0 6-3 6-6-4 0-6 3-6 6z"/>
+                    </svg>
+                  </div>
+                  <span class="qa-title">Agriculture</span>
+                </button>
+
+                <button class="quick-access-btn" data-target="repairs">
+                  <div class="qa-icon-circle qa-slate">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#64748b" stroke-width="2">
+                      <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+                    </svg>
+                  </div>
+                  <span class="qa-title">Repairs</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Dynamic Module View (Poultry, Fishery, Goatery, Dairy, Agriculture, Miscellaneous, Repairing Work) -->
+      <section class="view-panel" id="view-module">
+        <div class="view-header">
+          <div class="view-header-titles">
+            <h1 class="view-title" id="moduleTitle">Poultry</h1>
+            <p class="view-subtitle" id="moduleSubtitle">Manage your poultry operations month-wise or see Overall.</p>
+          </div>
+          <div class="view-header-actions module-header-actions">
+            <div class="metric-card metric-net-standing">
+              <div class="standing-label">NET STANDING</div>
+              <div class="standing-value text-green" id="moduleNetStanding">Rs 0.00</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Module Dual Panel Layout -->
+        <div class="module-content-grid">
+          <!-- Left: Record Entry Form -->
+          <div class="panel-card record-entry-card">
+            <div class="panel-card-header">
+              <div>
+                <h2 class="panel-card-title">Record Entry</h2>
+                <p class="panel-card-subtitle" id="recordFormSubtitle">Input logs for poultry.</p>
+              </div>
+            </div>
+
+            <div class="panel-card-body">
+              <form id="recordEntryForm" class="record-form">
+                <div class="form-group">
+                  <label class="form-label" for="itemSelect">Title / Description</label>
+                  <div class="custom-select-wrapper">
+                    <select id="itemSelect" class="form-select">
+                      <!-- Dynamically populated per module -->
+                    </select>
+                  </div>
+                  <input type="text" id="customDescriptionInput" class="form-input mt-2 hidden" placeholder="Enter custom item name">
+                </div>
+
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label class="form-label" for="amountInput">Amount (Rs)</label>
+                    <input type="number" id="amountInput" class="form-input" value="0" min="0" step="any" required>
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label" for="typeSelect">Transaction Type</label>
+                    <select id="typeSelect" class="form-select">
+                      <option value="Income">Income</option>
+                      <option value="Expense">Expense</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label class="form-label" for="quantityInput">Quantity</label>
+                    <input type="text" id="quantityInput" class="form-input" placeholder="e.g. 500">
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label" for="unitInput">Unit</label>
+                    <input type="text" id="unitInput" class="form-input" placeholder="e.g. kg, heads">
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="dateInput">Date</label>
+                  <input type="date" id="dateInput" class="form-input" required>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="notesInput">Notes (Optional)</label>
+                  <input type="text" id="notesInput" class="form-input" placeholder="Vendor, batch number, remark...">
+                </div>
+
+                <button type="submit" class="btn-submit" id="btnSubmitRecord">
+                  Log Activity
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <!-- Right: Activity Ledger for Module -->
+          <div class="panel-card module-ledger-card">
+            <div class="panel-card-header ledger-header-flex">
+              <div>
+                <h2 class="panel-card-title" id="moduleLedgerTitle">Activity Ledger - August 2026</h2>
+                <p class="panel-card-subtitle">Records for the selected period.</p>
+              </div>
+              <div class="ledger-header-actions">
+                <button class="btn-action btn-outline btn-sm" id="btnModuleImport">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                    <polyline points="17 8 12 3 7 8"/>
+                    <line x1="12" y1="3" x2="12" y2="15"/>
+                  </svg>
+                  <span>Import</span>
+                </button>
+                <button class="btn-action btn-outline btn-sm" id="btnModuleExport">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                    <polyline points="7 10 12 15 17 10"/>
+                    <line x1="12" y1="15" x2="12" y2="3"/>
+                  </svg>
+                  <span>Export</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="panel-card-body" id="moduleLedgerContent">
+              <!-- Empty state or Interactive table -->
+              <div class="empty-state ledger-empty">
+                <div class="empty-icon-badge">
+                  <span>$</span>
+                </div>
+                <p>No activity for this period.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- View: Liability Tracker -->
+      <section class="view-panel" id="view-liability">
+        <div class="view-header">
+          <div class="view-header-titles">
+            <h1 class="view-title">Liability & Dues Tracker</h1>
+            <p class="view-subtitle">Track outstanding loans, payable farm bills, and debtor dues.</p>
+          </div>
+          <div class="view-header-actions">
+            <button class="btn-action btn-primary" id="btnAddLiabilityBtn">
+              <span>+ New Liability Entry</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="liability-metrics-grid">
+          <div class="metric-card metric-expense">
+            <div class="metric-label">TOTAL UNSETTLED PAYABLES</div>
+            <div class="metric-value text-red" id="liabilityTotalUnsettled">Rs 0.00</div>
+          </div>
+          <div class="metric-card metric-due">
+            <div class="metric-label">ACTIVE PENDING DUES COUNT</div>
+            <div class="metric-value text-dark" id="liabilityActiveCount">0</div>
+          </div>
+          <div class="metric-card metric-income">
+            <div class="metric-label">TOTAL SETTLED DUES</div>
+            <div class="metric-value text-green" id="liabilityTotalSettled">Rs 0.00</div>
+          </div>
+        </div>
+
+        <div class="panel-card mt-4">
+          <div class="panel-card-header">
+            <h2 class="panel-card-title">Liabilities Ledger</h2>
+            <div class="panel-card-actions">
+              <select id="liabilityFilterStatus" class="form-select form-select-sm">
+                <option value="all">All Dues</option>
+                <option value="pending" selected>Pending Only</option>
+                <option value="settled">Settled Only</option>
+              </select>
+            </div>
+          </div>
+          <div class="panel-card-body" id="liabilityTableContainer">
+            <!-- Table rendered dynamically -->
+          </div>
+        </div>
+      </section>
+
+      <!-- View: Profit & Loss Analysis -->
+      <section class="view-panel" id="view-profit-loss">
+        <div class="view-header">
+          <div class="view-header-titles">
+            <h1 class="view-title">Profit & Loss Statement</h1>
+            <p class="view-subtitle">Comprehensive financial health and category-wise performance breakdown.</p>
+          </div>
+          <div class="view-header-actions">
+            <button class="btn-action btn-outline" id="btnPrintPL">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="6 9 6 2 18 2 18 9"/>
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+                <rect x="6" y="14" width="12" height="8"/>
+              </svg>
+              <span>Print P&L</span>
+            </button>
+            <button class="btn-action btn-primary" id="btnExportPL">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              <span>Export CSV</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="pnl-summary-grid">
+          <div class="metric-card metric-income">
+            <div class="metric-label">GROSS REVENUE (INCOME)</div>
+            <div class="metric-value text-green" id="plGrossIncome">Rs 0.00</div>
+          </div>
+          <div class="metric-card metric-expense">
+            <div class="metric-label">TOTAL OPERATING EXPENSES</div>
+            <div class="metric-value text-red" id="plTotalExpense">Rs 0.00</div>
+          </div>
+          <div class="metric-card metric-net-profit">
+            <div class="metric-label">NET PROFIT / LOSS</div>
+            <div class="metric-value" id="plNetProfit">Rs 0.00</div>
+          </div>
+        </div>
+
+        <div class="panel-card mt-4">
+          <div class="panel-card-header">
+            <h2 class="panel-card-title">Category Breakdown</h2>
+          </div>
+          <div class="panel-card-body" id="plCategoryBreakdownContainer">
+            <!-- Table rendered dynamically -->
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Full Statement Modal -->
+  <div class="modal-backdrop hidden" id="statementModal">
+    <div class="modal-card modal-lg">
+      <div class="modal-header">
+        <div class="modal-brand">
+          <div class="brand-icon">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.5z"/>
+            </svg>
+          </div>
+          <div>
+            <h3 class="modal-title">FarmEstate Full Statement</h3>
+            <p class="modal-subtitle" id="statementPeriodSubtitle">Statement Period: August 2026</p>
+          </div>
+        </div>
+        <button class="modal-close-btn" id="btnCloseStatementModal">&times;</button>
+      </div>
+
+      <div class="modal-body" id="statementModalBody">
+        <div class="statement-summary-bar">
+          <div class="summary-pill green">Total Inflow: <strong id="modalInflow">Rs 0.00</strong></div>
+          <div class="summary-pill red">Total Outflow: <strong id="modalOutflow">Rs 0.00</strong></div>
+          <div class="summary-pill olive">Net Balance: <strong id="modalNet">Rs 0.00</strong></div>
+        </div>
+
+        <div class="table-responsive mt-3" id="statementTableWrapper">
+          <!-- Dynamic Statement Table -->
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn-action btn-outline" id="btnPrintStatement">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="6 9 6 2 18 2 18 9"/>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+            <rect x="6" y="14" width="12" height="8"/>
+          </svg>
+          <span>Print Statement</span>
+        </button>
+        <button class="btn-action btn-primary" id="btnExportStatementCSV">
+          <span>Download CSV</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Liability New Entry Modal -->
+  <div class="modal-backdrop hidden" id="liabilityModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title">New Liability / Due Record</h3>
+        <button class="modal-close-btn" id="btnCloseLiabilityModal">&times;</button>
+      </div>
+      <form id="liabilityForm">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label" for="lPartyInput">Creditor / Debtor Party Name</label>
+            <input type="text" id="lPartyInput" class="form-input" placeholder="e.g. Kisan Feed Supplier / Tractor Rental" required>
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label" for="lAmountInput">Amount Due (Rs)</label>
+              <input type="number" id="lAmountInput" class="form-input" min="1" step="any" placeholder="0.00" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="lTypeSelect">Category / Type</label>
+              <select id="lTypeSelect" class="form-select">
+                <option value="Feed & Supply">Feed & Supply</option>
+                <option value="Equipment / Repair">Equipment / Repair</option>
+                <option value="Labor Wages">Labor Wages</option>
+                <option value="Electricity / Water">Electricity / Water</option>
+                <option value="Bank Loan / Credit">Bank Loan / Credit</option>
+                <option value="Other Payable">Other Payable</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label" for="lDueDateInput">Due Date</label>
+              <input type="date" id="lDueDateInput" class="form-input" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="lStatusSelect">Status</label>
+              <select id="lStatusSelect" class="form-select">
+                <option value="Pending">Pending Active</option>
+                <option value="Settled">Settled</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="lNotesInput">Remarks / Invoice #</label>
+            <input type="text" id="lNotesInput" class="form-input" placeholder="Optional notes">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-action btn-outline" id="btnCancelLiability">Cancel</button>
+          <button type="submit" class="btn-action btn-primary">Save Due Record</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Hidden File Input for Data Import -->
+  <input type="file" id="fileImportInput" accept=".json,.csv" class="hidden">
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
